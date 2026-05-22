@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>Dana Pink</title>
+
+<link rel="manifest"
+href="manifest.json">
+
+<meta name="theme-color"
+content="#ff1493">
+
+<meta name="apple-mobile-web-app-capable"
+content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+content="default">
+
+<meta name="apple-mobile-web-app-title"
+content="Dana Pink">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma;
+}
+
+body{
+
+background:
+linear-gradient(
+to bottom,
+#fff5fa,
+#ffeaf3
+);
+
+}
+
+header{
+
+background:
+linear-gradient(
+135deg,
+#ffb6d5,
+#ff69b4,
+#ff1493
+);
+
+padding:50px;
+
+text-align:center;
+
+color:white;
+
+border-bottom-left-radius:40px;
+
+border-bottom-right-radius:40px;
+
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+
+}
+
+header h1{
+
+font-size:45px;
+
+}
+
+header p{
+
+margin-top:10px;
+
+font-size:18px;
+
+}
+
+.products{
+
+display:grid;
+
+grid-template-columns:
+repeat(
+auto-fit,
+minmax(250px,1fr)
+);
+
+gap:20px;
+
+padding:30px;
+
+}
+
+.card{
+
+background:#fff;
+
+border:2px solid #ffd1e6;
+
+padding:20px;
+
+border-radius:25px;
+
+box-shadow:
+0 8px 20px
+rgba(255,105,180,.25);
+
+}
+
+.card img{
+
+width:100%;
+
+height:250px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+}
+
+.card h3{
+
+margin:15px 0;
+
+color:#ff1493;
+
+}
+
+.price{
+
+font-size:20px;
+
+font-weight:bold;
+
+margin:10px 0;
+
+}
+
+button{
+
+background:#ff1493;
+
+color:white;
+
+border:none;
+
+padding:12px;
+
+border-radius:12px;
+
+cursor:pointer;
+
+}
+
+.cart{
+
+background:white;
+
+margin:20px;
+
+padding:20px;
+
+border-radius:25px;
+
+}
+
+input,textarea{
+
+width:100%;
+
+padding:12px;
+
+margin-top:10px;
+
+border-radius:12px;
+
+border:1px solid #ddd;
+
+}
+
+.send{
+
+width:100%;
+
+margin-top:15px;
+
+font-size:18px;
+
+}
+
+footer{
+
+background:#ff1493;
+
+padding:20px;
+
+color:white;
+
+text-align:center;
+
+margin-top:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🌸 Dana Pink 🌸</h1>
+
+<p>
+
+منتجات طبيعية للعناية والجمال
+
+</p>
+
+</header>
+
+<div class="products">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1601612628452-9e99ced43524?w=800">
+
+<h3>مزيل عرق طبيعي</h3>
+
+<p>تركيبة طبيعية</p>
+
+<p class="price">
+
+10 د.أ
+
+</p>
+
+<button
+onclick=
+"addCart(
+'مزيل عرق طبيعي'
+)">
+
+إضافة للسلة
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=800">
+
+<h3>سكراب طبيعي</h3>
+
+<p>تقشير وترطيب</p>
+
+<p class="price">
+
+12 د.أ
+
+</p>
+
+<button
+onclick=
+"addCart(
+'سكراب طبيعي'
+)">
+
+إضافة للسلة
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800">
+
+<h3>مرطب</h3>
+
+<p>ترطيب يومي</p>
+
+<p class="price">
+
+9 د.أ
+
+</p>
+
+<button
+onclick=
+"addCart(
+'مرطب'
+)">
+
+إضافة للسلة
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800">
+
+<h3>سيروم رموش</h3>
+
+<p>عناية بالرموش</p>
+
+<p class="price">
+
+15 د.أ
+
+</p>
+
+<button
+onclick=
+"addCart(
+'سيروم رموش'
+)">
+
+إضافة للسلة
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800">
+
+<h3>غسول لبان الذكر</h3>
+
+<p>غسول طبيعي</p>
+
+<p class="price">
+
+11 د.أ
+
+</p>
+
+<button
+onclick=
+"addCart(
+'غسول لبان الذكر'
+)">
+
+إضافة للسلة
+
+</button>
+
+</div>
+
+</div>
+
+<div class="cart">
+
+<h2>
+
+🛒 السلة
+
+</h2>
+
+<div id="cartItems">
+
+</div>
+
+<input id="name"
+placeholder="الاسم">
+
+<input id="phone"
+placeholder="رقم الهاتف">
+
+<textarea id="address"
+placeholder="العنوان">
+
+</textarea>
+
+<button
+class="send"
+
+onclick="sendWhats()">
+
+إرسال الطلب للواتساب
+
+</button>
+
+</div>
+
+<button id="installBtn"
+
+style="
+display:none;
+position:fixed;
+bottom:20px;
+left:20px;
+padding:15px;
+border-radius:20px;
+">
+
+📱 تثبيت التطبيق
+
+</button>
+
+<div id="iosGuide"
+
+style="
+display:none;
+position:fixed;
+bottom:90px;
+left:20px;
+background:white;
+padding:15px;
+border-radius:20px;
+width:250px;
+">
+
+🍎 iPhone
+
+اضغط مشاركة Safari
+
+ثم
+
+Add To Home Screen
+
+</div>
+
+<footer>
+
+Dana Pink ©
+
+</footer>
+
+<script>
+
+if(
+'serviceWorker'
+in navigator
+){
+
+navigator
+.serviceWorker
+.register(
+"sw.js"
+);
+
+}
+
+let cart={};
+
+function addCart(item){
+
+cart[item]=
+(cart[item]||0)+1;
+
+showCart();
+
+}
+
+function increase(item){
+
+cart[item]++;
+
+showCart();
+
+}
+
+function decrease(item){
+
+cart[item]--;
+
+if(
+cart[item]<=0
+){
+
+delete cart[item];
+
+}
+
+showCart();
+
+}
+
+function showCart(){
+
+let html="";
+
+for(
+let item
+in cart
+){
+
+html+=`
+
+<div
+style="
+background:#fff5fa;
+padding:10px;
+margin:10px 0;
+border-radius:15px;
+">
+
+${item}
+
+<br>
+
+الكمية:
+
+${cart[item]}
+
+<br>
+
+<button
+onclick=
+"decrease(
+'${item}'
+)">
+
+➖
+
+</button>
+
+<button
+onclick=
+"increase(
+'${item}'
+)">
+
+➕
+
+</button>
+
+</div>
+
+`;
+
+}
+
+cartItems.innerHTML=html;
+
+}
+
+function sendWhats(){
+
+let txt=
+
+"🌸 طلب جديد Dana Pink %0A"
+
++
+
+"الاسم: "
+
++name.value+
+
+"%0A"
+
++
+
+"الهاتف: "
+
++phone.value+
+
+"%0A"
+
++
+
+"العنوان: "
+
++address.value+
+
+"%0A%0A";
+
+for(
+let item
+in cart
+){
+
+txt+=
+
+item+
+
+" × "+
+
+cart[item]
+
++"%0A";
+
+}
+
+window.open(
+
+"https://wa.me/962792815237?text="
+
++txt
+
+);
+
+}
+
+let deferredPrompt;
+
+window
+.addEventListener(
+
+'beforeinstallprompt',
+
+e=>{
+
+e.preventDefault();
+
+deferredPrompt=e;
+
+installBtn.style.display='block';
+
+}
+
+);
+
+installBtn.onclick=()=>{
+
+deferredPrompt.prompt();
+
+};
+
+const ios=
+
+/iphone|ipad|ipod/i
+
+.test(
+navigator.userAgent
+);
+
+if(ios){
+
+iosGuide.style.display='block';
+
+}
+
+</script>
+
+</body>
+
+</html>
